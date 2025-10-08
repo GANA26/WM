@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weapon Management System</title>
+    <title>WMS - Weapon Management System</title>
     <style>
         * {
             margin: 0;
@@ -31,6 +31,394 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 154, 60, 0.1), transparent);
+            border-radius: 50%;
+            top: -250px;
+            right: -250px;
+            animation: pulse 4s ease-in-out infinite;
+            z-index: 0;
+        }
+        
+        body::after {
+            content: '';
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 107, 107, 0.1), transparent);
+            border-radius: 50%;
+            bottom: -200px;
+            left: -200px;
+            animation: pulse 4s ease-in-out infinite 2s;
+            z-index: 0;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        
+        /* Login Page Styles */
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .login-container {
+            background: rgba(26, 42, 58, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid var(--medium);
+            animation: slideIn 0.6s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .login-header {
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            padding: 2.5rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 32px;
+            color: white;
+            margin: 0 auto 1rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .login-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.3rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .login-subtitle {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 400;
+        }
+        
+        .login-body {
+            padding: 2.5rem 2rem;
+        }
+        
+        .role-selector {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .role-option {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid var(--medium);
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(13, 27, 42, 0.5);
+        }
+        
+        .role-option:hover {
+            border-color: var(--accent);
+            background: rgba(255, 154, 60, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .role-option.active {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, rgba(255, 154, 60, 0.2), rgba(255, 107, 107, 0.2));
+            box-shadow: 0 4px 15px rgba(255, 154, 60, 0.3);
+        }
+        
+        .role-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .role-label {
+            color: var(--light);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--light);
+            font-size: 0.9rem;
+        }
+        
+        .form-control-wrapper {
+            position: relative;
+        }
+        
+        .form-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--medium);
+            font-size: 1.1rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.9rem 1rem 0.9rem 45px;
+            border-radius: 10px;
+            border: 2px solid var(--medium);
+            background: rgba(13, 27, 42, 0.7);
+            color: var(--light);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(13, 27, 42, 0.9);
+            box-shadow: 0 0 0 3px rgba(255, 154, 60, 0.1);
+        }
+        
+        .form-control::placeholder {
+            color: rgba(224, 225, 221, 0.4);
+        }
+        
+        select.form-control {
+            padding: 0.9rem 1rem;
+        }
+        
+        textarea.form-control {
+            padding: 0.9rem 1rem;
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--medium);
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+        
+        .password-toggle:hover {
+            color: var(--accent);
+        }
+        
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--light);
+            font-size: 0.9rem;
+        }
+        
+        .remember-me input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--accent);
+        }
+        
+        .forgot-password {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+        
+        .forgot-password:hover {
+            color: var(--accent-dark);
+        }
+        
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .btn-login {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(45deg, var(--accent), var(--accent-dark));
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(255, 154, 60, 0.3);
+        }
+        
+        .btn-login:hover {
+            background: linear-gradient(45deg, #ff8a2d, #ff5a5a);
+            box-shadow: 0 6px 20px rgba(255, 154, 60, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, var(--accent), var(--accent-dark));
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(45deg, #ff8a2d, #ff5a5a);
+            box-shadow: 0 4px 12px rgba(255, 106, 107, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            border: 1px solid var(--medium);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn-success {
+            background: var(--success);
+            color: white;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .btn-sm {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.85rem;
+        }
+        
+        .alert {
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            display: none;
+            animation: slideDown 0.3s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .alert-success {
+            background-color: rgba(74, 214, 109, 0.15);
+            border: 1px solid var(--success);
+            color: var(--success);
+        }
+        
+        .alert-danger {
+            background-color: rgba(255, 107, 107, 0.15);
+            border: 1px solid var(--danger);
+            color: var(--danger);
+        }
+        
+        .login-footer {
+            padding: 1.5rem 2rem;
+            background: rgba(13, 27, 42, 0.5);
+            text-align: center;
+            border-top: 1px solid var(--medium);
+        }
+        
+        .footer-text {
+            color: rgba(224, 225, 221, 0.6);
+            font-size: 0.85rem;
+        }
+        
+        .security-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding: 0.5rem 1rem;
+            background: rgba(74, 214, 109, 0.1);
+            border-radius: 20px;
+            color: var(--success);
+            font-size: 0.85rem;
+        }
+        
+        /* Dashboard Styles */
+        .dashboard-page {
+            display: none;
+            flex-direction: column;
+            min-height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .dashboard-page.active {
+            display: flex;
         }
         
         header {
@@ -49,7 +437,7 @@
             gap: 15px;
         }
         
-        .logo {
+        .header-logo {
             width: 50px;
             height: 50px;
             background: linear-gradient(45deg, var(--accent), var(--accent-dark));
@@ -59,7 +447,7 @@
             justify-content: center;
             font-weight: bold;
             font-size: 24px;
-            color: var(--dark);
+            color: white;
         }
         
         .system-title {
@@ -83,6 +471,13 @@
             display: flex;
             align-items: center;
             justify-content: center;
+        }
+        
+        .btn-logout {
+            background: var(--danger);
+            color: white;
+            padding: 0.5rem 1rem;
+            margin-left: 1rem;
         }
         
         .container {
@@ -145,6 +540,7 @@
             display: flex;
             flex-direction: column;
             gap: 2rem;
+            overflow-y: auto;
         }
         
         .section {
@@ -173,70 +569,6 @@
             font-size: 1.5rem;
             font-weight: 600;
             color: var(--accent);
-        }
-        
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-        
-        .form-label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 500;
-        }
-        
-        .form-control {
-            width: 100%;
-            padding: 0.8rem;
-            border-radius: 6px;
-            border: 1px solid var(--medium);
-            background: rgba(13, 27, 42, 0.7);
-            color: var(--light);
-            font-size: 1rem;
-        }
-        
-        .form-control:focus {
-            outline: none;
-            border-color: var(--accent);
-        }
-        
-        .btn {
-            padding: 0.6rem 1.2rem;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-        
-        .btn-primary {
-            background: linear-gradient(45deg, var(--accent), var(--accent-dark));
-            color: var(--dark);
-        }
-        
-        .btn-primary:hover {
-            background: linear-gradient(45deg, #ff8a2d, #ff5a5a);
-            box-shadow: 0 4px 12px rgba(255, 106, 107, 0.4);
-        }
-        
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.1);
-            color: var(--light);
-            border: 1px solid var(--medium);
-        }
-        
-        .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.2);
-        }
-        
-        .btn-success {
-            background: var(--success);
-            color: var(--dark);
-        }
-        
-        .btn-danger {
-            background: var(--danger);
-            color: var(--light);
         }
         
         .table-container {
@@ -360,6 +692,7 @@
             margin-top: 1.5rem;
             display: flex;
             gap: 10px;
+            flex-wrap: wrap;
         }
         
         .status-indicator {
@@ -380,35 +713,12 @@
             background-color: var(--success);
         }
         
-        .status-pending {
-            background-color: var(--warning);
-        }
-        
         footer {
             background-color: rgba(13, 27, 42, 0.9);
             padding: 1rem 2rem;
             text-align: center;
             border-top: 1px solid var(--medium);
             margin-top: auto;
-        }
-        
-        .alert {
-            padding: 1rem;
-            border-radius: 6px;
-            margin-bottom: 1rem;
-            display: none;
-        }
-        
-        .alert-success {
-            background-color: rgba(74, 214, 109, 0.2);
-            border: 1px solid var(--success);
-            color: var(--success);
-        }
-        
-        .alert-danger {
-            background-color: rgba(255, 107, 107, 0.2);
-            border: 1px solid var(--danger);
-            color: var(--danger);
         }
         
         @media (max-width: 768px) {
@@ -429,413 +739,578 @@
                 flex-direction: column;
                 gap: 1rem;
             }
+            
+            .role-selector {
+                flex-direction: column;
+            }
+            
+            .form-options {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
         }
     </style>
 </head>
 <body>
-    <header>
-        <div class="logo-container">
-            <div class="logo">WMS</div>
-            <h1 class="system-title">Weapon Management System</h1>
+    <!-- Login Page -->
+    <div id="login-page" class="login-page">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="logo">WMS</div>
+                <h1 class="login-title">Weapon Management System</h1>
+                <p class="login-subtitle">Secure Access Portal</p>
+            </div>
+            
+            <div class="login-body">
+                <div class="alert alert-danger" id="error-alert">
+                    Invalid credentials. Please try again.
+                </div>
+                
+                <div class="alert alert-success" id="success-alert">
+                    Login successful! Redirecting...
+                </div>
+                
+                <div class="role-selector">
+                    <div class="role-option active" data-role="user">
+                        <div class="role-icon">👤</div>
+                        <div class="role-label">User</div>
+                    </div>
+                    <div class="role-option" data-role="admin">
+                        <div class="role-icon">👨‍💼</div>
+                        <div class="role-label">Administrator</div>
+                    </div>
+                </div>
+                
+                <form id="login-form">
+                    <div class="form-group">
+                        <label class="form-label" for="username">Username or ID</label>
+                        <div class="form-control-wrapper">
+                            <span class="form-icon">👤</span>
+                            <input type="text" class="form-control" id="username" placeholder="Enter your username" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="password">Password</label>
+                        <div class="form-control-wrapper">
+                            <span class="form-icon">🔒</span>
+                            <input type="password" class="form-control" id="password" placeholder="Enter your password" required>
+                            <button type="button" class="password-toggle" id="toggle-password">👁️</button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" id="remember">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-login">Sign In</button>
+                </form>
+            </div>
+            
+            <div class="login-footer">
+                <p class="footer-text">Weapon Management System &copy; 2023</p>
+                <div class="security-badge">
+                    <span>🔒</span>
+                    <span>Secure Connection</span>
+                </div>
+            </div>
         </div>
-        <div class="user-info">
-            <div class="user-avatar">JG</div>
-            <span>Jagdale Gana (Admin)</span>
-        </div>
-    </header>
-    
-    <div class="container">
-        <nav class="sidebar">
-            <h3>Navigation</h3>
-            <ul class="nav-menu">
-                <li class="nav-item active">
-                    <a data-section="dashboard">
-                        <span class="nav-icon">🏠</span>
-                        Dashboard
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a data-section="weapon-request">
-                        <span class="nav-icon">📋</span>
-                        Weapon Request
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a data-section="return-weapon">
-                        <span class="nav-icon">📦</span>
-                        Return Weapon
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a data-section="weapon-issued">
-                        <span class="nav-icon">✅</span>
-                        Weapon Issued
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a data-section="receipt">
-                        <span class="nav-icon">🧾</span>
-                        Receipt
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a data-section="reports">
-                        <span class="nav-icon">📊</span>
-                        Reports
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a data-section="weapon-info">
-                        <span class="nav-icon">➕</span>
-                        Add/Update Weapon Info
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a data-section="admin">
-                        <span class="nav-icon">👨‍💼</span>
-                        Administrator
-                    </a>
-                </li>
-            </ul>
-        </nav>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard-page" class="dashboard-page">
+        <header>
+            <div class="logo-container">
+                <div class="header-logo">WMS</div>
+                <h1 class="system-title">Weapon Management System</h1>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar" id="user-avatar">U</div>
+                <span id="user-name">User</span>
+                <button class="btn btn-logout" id="logout-btn">Logout</button>
+            </div>
+        </header>
         
-        <main class="main-content">
-            <!-- Dashboard Section -->
-            <div id="dashboard" class="section active">
-                <div class="section-header">
-                    <h2 class="section-title">Dashboard</h2>
-                </div>
-                
-                <div class="dashboard-cards">
-                    <div class="card weapon-request">
-                        <div class="card-header">
-                            <div class="card-icon">📋</div>
-                            <h2 class="card-title">Weapon Request</h2>
-                        </div>
-                        <div class="card-content">
-                            Submit new weapon requests, track status, and manage pending approvals.
-                        </div>
-                        <div class="card-actions">
-                            <button class="btn btn-primary" data-section="weapon-request">New Request</button>
-                            <button class="btn btn-secondary">View Status</button>
-                        </div>
-                        <div class="status-indicator">
-                            <div class="status-dot status-pending"></div>
-                            <span>5 pending requests</span>
-                        </div>
-                    </div>
-                    
-                    <div class="card weapon-management">
-                        <div class="card-header">
-                            <div class="card-icon">📦</div>
-                            <h2 class="card-title">Return Weapon</h2>
-                        </div>
-                        <div class="card-content">
-                            Process weapon returns, update inventory, and generate return receipts.
-                        </div>
-                        <div class="card-actions">
-                            <button class="btn btn-primary" data-section="return-weapon">Return Weapon</button>
-                            <button class="btn btn-secondary">History</button>
-                        </div>
-                    </div>
-                    
-                    <div class="card weapon-management">
-                        <div class="card-header">
-                            <div class="card-icon">✅</div>
-                            <h2 class="card-title">Weapon Issued</h2>
-                        </div>
-                        <div class="card-content">
-                            View all currently issued weapons and their assignment details.
-                        </div>
-                        <div class="card-actions">
-                            <button class="btn btn-primary" data-section="weapon-issued">View Issued</button>
-                            <button class="btn btn-secondary">Export List</button>
-                        </div>
-                    </div>
-                    
-                    <div class="card weapon-management">
-                        <div class="card-header">
-                            <div class="card-icon">🧾</div>
-                            <h2 class="card-title">Receipt</h2>
-                        </div>
-                        <div class="card-content">
-                            Generate and manage receipts for weapon transactions and assignments.
-                        </div>
-                        <div class="card-actions">
-                            <button class="btn btn-primary" data-section="receipt">Create Receipt</button>
-                            <button class="btn btn-secondary">Archive</button>
-                        </div>
-                    </div>
-                    
-                    <div class="card reports">
-                        <div class="card-header">
-                            <div class="card-icon">📊</div>
-                            <h2 class="card-title">Reports</h2>
-                        </div>
-                        <div class="card-content">
-                            Generate comprehensive reports on weapon usage, inventory, and transactions.
-                        </div>
-                        <div class="card-actions">
-                            <button class="btn btn-primary" data-section="reports">Generate Report</button>
-                            <button class="btn btn-secondary">Templates</button>
-                        </div>
-                    </div>
-                    
-                    <div class="card admin">
-                        <div class="card-header">
-                            <div class="card-icon">➕</div>
-                            <h2 class="card-title">Add/Update Weapon Info</h2>
-                        </div>
-                        <div class="card-content">
-                            Manage weapon database, add new entries, and update existing weapon information.
-                        </div>
-                        <div class="card-actions">
-                            <button class="btn btn-primary" data-section="weapon-info">Add Weapon</button>
-                            <button class="btn btn-secondary">Update Info</button>
-                        </div>
-                    </div>
-                    
-                    <div class="card admin">
-                        <div class="card-header">
-                            <div class="card-icon">👨‍💼</div>
-                            <h2 class="card-title">Administrator</h2>
-                        </div>
-                        <div class="card-content">
-                            System administration, user management, and configuration settings.
-                        </div>
-                        <div class="card-actions">
-                            <button class="btn btn-primary" data-section="admin">Admin Panel</button>
-                            <button class="btn btn-secondary">User Management</button>
-                        </div>
-                        <div class="status-indicator">
-                            <div class="status-dot status-active"></div>
-                            <span>System operational</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="container">
+            <nav class="sidebar">
+                <h3>Navigation</h3>
+                <ul class="nav-menu">
+                    <li class="nav-item active">
+                        <a data-section="dashboard">
+                            <span class="nav-icon">🏠</span>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a data-section="weapon-request">
+                            <span class="nav-icon">📋</span>
+                            Weapon Request
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a data-section="return-weapon">
+                            <span class="nav-icon">📦</span>
+                            Return Weapon
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a data-section="weapon-issued">
+                            <span class="nav-icon">✅</span>
+                            Weapon Issued
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a data-section="receipt">
+                            <span class="nav-icon">🧾</span>
+                            Receipt
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a data-section="reports">
+                            <span class="nav-icon">📊</span>
+                            Reports
+                        </a>
+                    </li>
+                    <li class="nav-item" id="nav-weapon-info">
+                        <a data-section="weapon-info">
+                            <span class="nav-icon">➕</span>
+                            Add/Update Weapon Info
+                        </a>
+                    </li>
+                    <li class="nav-item" id="nav-admin">
+                        <a data-section="admin">
+                            <span class="nav-icon">👨‍💼</span>
+                            Administrator
+                        </a>
+                    </li>
+                </ul>
+            </nav>
             
-            <!-- Weapon Request Section -->
-            <div id="weapon-request" class="section">
-                <div class="section-header">
-                    <h2 class="section-title">Weapon Request</h2>
-                </div>
-                
-                <div class="alert alert-success" id="request-success">
-                    Weapon request submitted successfully!
-                </div>
-                
-                <form id="weapon-request-form">
-                    <div class="form-group">
-                        <label class="form-label" for="requestor-name">Requestor Name</label>
-                        <input type="text" class="form-control" id="requestor-name" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label" for="requestor-id">Requestor ID</label>
-                        <input type="text" class="form-control" id="requestor-id" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label" for="weapon-type">Weapon Type</label>
-                        <select class="form-control" id="weapon-type" required>
-                            <option value="">Select Weapon Type</option>
-                            <option value="pistol">Pistol</option>
-                            <option value="rifle">Rifle</option>
-                            <option value="shotgun">Shotgun</option>
-                            <option value="smg">Submachine Gun</option>
-                        </select>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label" for="weapon-model">Weapon Model</label>
-                        <input type="text" class="form-control" id="weapon-model" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label" for="purpose">Purpose of Request</label>
-                        <textarea class="form-control" id="purpose" rows="3" required></textarea>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label" for="duration">Duration (Days)</label>
-                        <input type="number" class="form-control" id="duration" min="1" max="30" required>
-                    </div>
-                    
-                    <button type="submit" class="btn btn-primary">Submit Request</button>
-                </form>
-                
-                <div class="section-header" style="margin-top: 2rem;">
-                    <h2 class="section-title">Pending Requests</h2>
-                </div>
-                
-                <div class="table-container">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Request ID</th>
-                                <th>Requestor</th>
-                                <th>Weapon Type</th>
-                                <th>Date</th>
-                                <th>Status</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="pending-requests-table">
-                            <!-- Data will be populated by JavaScript -->
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-            
-            <!-- Return Weapon Section -->
-            <div id="return-weapon" class="section">
-                <div class="section-header">
-                    <h2 class="section-title">Return Weapon</h2>
-                </div>
-                
-                <div class="alert alert-success" id="return-success">
-                    Weapon returned successfully!
-                </div>
-                
-                <form id="return-weapon-form">
-                    <div class="form-group">
-                        <label class="form-label" for="return-request-id">Request ID</label>
-                        <input type="text" class="form-control" id="return-request-id" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label" for="return-weapon-id">Weapon ID</label>
-                        <input type="text" class="form-control" id="return-weapon-id" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label" for="return-condition">Weapon Condition</label>
-                        <select class="form-control" id="return-condition" required>
-                            <option value="">Select Condition</option>
-                            <option value="excellent">Excellent</option>
-                            <option value="good">Good</option>
-                            <option value="fair">Fair</option>
-                            <option value="poor">Poor</option>
-                            <option value="damaged">Damaged</option>
-                        </select>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label" for="return-notes">Notes</label>
-                        <textarea class="form-control" id="return-notes" rows="3"></textarea>
-                    </div>
-                    
-                    <button type="submit" class="btn btn-primary">Process Return</button>
-                </form>
-            </div>
-            
-            <!-- Weapon Issued Section -->
-            <div id="weapon-issued" class="section">
-                <div class="section-header">
-                    <h2 class="section-title">Weapons Currently Issued</h2>
-                </div>
-                
-                <div class="table-container">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Weapon ID</th>
-                                <th>Weapon Type</th>
-                                <th>Issued To</th>
-                                <th>Issue Date</th>
-                                <th>Due Date</th>
-                                <th>Status</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="issued-weapons-table">
-                            <!-- Data will be populated by JavaScript -->
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-            
-            <!-- Receipt Section -->
-            <div id="receipt" class="section">
-                <div class="section-header">
-                    <h2 class="section-title">Receipt Management</h2>
-                </div>
-                
-                <div class="form-group">
-                    <label class="form-label" for="receipt-search">Search Receipt by ID</label>
-                    <input type="text" class="form-control" id="receipt-search" placeholder="Enter Receipt ID">
-                </div>
-                
-                <button class="btn btn-primary" id="search-receipt">Search</button>
-                
-                <div id="receipt-details" style="margin-top: 2rem; display: none;">
-                    <div class="card">
-                        <div class="card-header">
-                            <div class="card-icon">🧾</div>
-                            <h2 class="card-title">Receipt #<span id="receipt-id">WMS-001</span></h2>
-                        </div>
-                        <div class="card-content">
-                            <p><strong>Date:</strong> <span id="receipt-date">2023-10-15</span></p>
-                            <p><strong>Issued To:</strong> <span id="receipt-person">John Smith</span></p>
-                            <p><strong>Weapon:</strong> <span id="receipt-weapon">Glock 17 (Pistol)</span></p>
-                            <p><strong>Weapon ID:</strong> <span id="receipt-weapon-id">WPN-001</span></p>
-                            <p><strong>Purpose:</strong> <span id="receipt-purpose">Field Operation</span></p>
-                            <p><strong>Duration:</strong> <span id="receipt-duration">7 days</span></p>
-                            <p><strong>Issued By:</strong> <span id="receipt-issuer">Admin User</span></p>
-                        </div>
-                        <div class="card-actions">
-                            <button class="btn btn-primary" id="print-receipt">Print Receipt</button>
-                            <button class="btn btn-secondary" id="email-receipt">Email Receipt</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Reports Section -->
-            <div id="reports" class="section">
-                <div class="section-header">
-                    <h2 class="section-title">Reports</h2>
-                </div>
-                
-                <div class="form-group">
-                    <label class="form-label" for="report-type">Report Type</label>
-                    <select class="form-control" id="report-type">
-                        <option value="inventory">Weapon Inventory</option>
-                        <option value="issued">Weapons Issued</option>
-                        <option value="returns">Weapon Returns</option>
-                        <option value="maintenance">Maintenance Schedule</option>
-                    </select>
-                </div>
-                
-                <div class="form-group">
-                    <label class="form-label" for="report-period">Time Period</label>
-                    <select class="form-control" id="report-period">
-                        <option value="last-week">Last Week</option>
-                        <option value="last-month">Last Month</option>
-                        <option value="last-quarter">Last Quarter</option>
-                        <option value="last-year">Last Year</option>
-                        <option value="custom">Custom Range</option>
-                    </select>
-                </div>
-                
-                <div id="custom-range" style="display: none;">
-                    <div class="form-group">
-                        <label class="form-label" for="start-date">Start Date</label>
-                        <input type="date" class="form-control" id="start-date">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label" for="end-date">End Date</label>
-                        <input type="date" class="form-control" id="end-date">
-                    </div>
-                </div>
-                
-                <button class="btn btn-primary" id="generate-report">Generate Report</button>
-                
-                <div id="report-results" style="margin-top: 2rem; display: none;">
+            <main class="main-content">
+                <!-- Dashboard Section -->
+                <div id="dashboard" class="section active">
                     <div class="section-header">
-                        <h2 class="section-title">Report Results</h2>
+                        <h2 class="section-title">Dashboard</h2>
+                    </div>
+                    
+                    <div class="dashboard-cards">
+                        <div class="card weapon-request">
+                            <div class="card-header">
+                                <div class="card-icon">📋</div>
+                                <h2 class="card-title">Weapon Request</h2>
+                            </div>
+                            <div class="card-content">
+                                Submit new weapon requests, track status, and manage pending approvals.
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-primary" data-section="weapon-request">New Request</button>
+                                <button class="btn btn-secondary">View Status</button>
+                            </div>
+                            <div class="status-indicator">
+                                <div class="status-dot status-pending"></div>
+                                <span>5 pending requests</span>
+                            </div>
+                        </div>
+                        
+                        <div class="card weapon-management">
+                            <div class="card-header">
+                                <div class="card-icon">📦</div>
+                                <h2 class="card-title">Return Weapon</h2>
+                            </div>
+                            <div class="card-content">
+                                Process weapon returns, update inventory, and generate return receipts.
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-primary" data-section="return-weapon">Return Weapon</button>
+                                <button class="btn btn-secondary">History</button>
+                            </div>
+                        </div>
+                        
+                        <div class="card weapon-management">
+                            <div class="card-header">
+                                <div class="card-icon">✅</div>
+                                <h2 class="card-title">Weapon Issued</h2>
+                            </div>
+                            <div class="card-content">
+                                View all currently issued weapons and their assignment details.
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-primary" data-section="weapon-issued">View Issued</button>
+                                <button class="btn btn-secondary">Export List</button>
+                            </div>
+                        </div>
+                        
+                        <div class="card weapon-management">
+                            <div class="card-header">
+                                <div class="card-icon">🧾</div>
+                                <h2 class="card-title">Receipt</h2>
+                            </div>
+                            <div class="card-content">
+                                Generate and manage receipts for weapon transactions and assignments.
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-primary" data-section="receipt">Create Receipt</button>
+                                <button class="btn btn-secondary">Archive</button>
+                            </div>
+                        </div>
+                        
+                        <div class="card reports">
+                            <div class="card-header">
+                                <div class="card-icon">📊</div>
+                                <h2 class="card-title">Reports</h2>
+                            </div>
+                            <div class="card-content">
+                                Generate comprehensive reports on weapon usage, inventory, and transactions.
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-primary" data-section="reports">Generate Report</button>
+                                <button class="btn btn-secondary">Templates</button>
+                            </div>
+                        </div>
+                        
+                        <div class="card admin" id="card-weapon-info">
+                            <div class="card-header">
+                                <div class="card-icon">➕</div>
+                                <h2 class="card-title">Add/Update Weapon Info</h2>
+                            </div>
+                            <div class="card-content">
+                                Manage weapon database, add new entries, and update existing weapon information.
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-primary" data-section="weapon-info">Add Weapon</button>
+                                <button class="btn btn-secondary">Update Info</button>
+                            </div>
+                        </div>
+                        
+                        <div class="card admin" id="card-admin">
+                            <div class="card-header">
+                                <div class="card-icon">👨‍💼</div>
+                                <h2 class="card-title">Administrator</h2>
+                            </div>
+                            <div class="card-content">
+                                System administration, user management, and configuration settings.
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-primary" data-section="admin">Admin Panel</button>
+                                <button class="btn btn-secondary">User Management</button>
+                            </div>
+                            <div class="status-indicator">
+                                <div class="status-dot status-active"></div>
+                                <span>System operational</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Weapon Request Section -->
+                <div id="weapon-request" class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Weapon Request</h2>
+                    </div>
+                    
+                    <div class="alert alert-success" id="request-success">
+                        Weapon request submitted successfully!
+                    </div>
+                    
+                    <form id="weapon-request-form">
+                        <div class="form-group">
+                            <label class="form-label" for="requestor-name">Requestor Name</label>
+                            <input type="text" class="form-control" id="requestor-name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="requestor-id">Requestor ID</label>
+                            <input type="text" class="form-control" id="requestor-id" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="weapon-type">Weapon Type</label>
+                            <select class="form-control" id="weapon-type" required>
+                                <option value="">Select Weapon Type</option>
+                                <option value="pistol">Pistol</option>
+                                <option value="rifle">Rifle</option>
+                                <option value="shotgun">Shotgun</option>
+                                <option value="smg">Submachine Gun</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="weapon-model">Weapon Model</label>
+                            <input type="text" class="form-control" id="weapon-model" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="purpose">Purpose of Request</label>
+                            <textarea class="form-control" id="purpose" rows="3" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="duration">Duration (Days)</label>
+                            <input type="number" class="form-control" id="duration" min="1" max="30" required>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Submit Request</button>
+                    </form>
+                    
+                    <div class="section-header" style="margin-top: 2rem;">
+                        <h2 class="section-title">Pending Requests</h2>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Request ID</th>
+                                    <th>Requestor</th>
+                                    <th>Weapon Type</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pending-requests-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Return Weapon Section -->
+                <div id="return-weapon" class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Return Weapon</h2>
+                    </div>
+                    
+                    <div class="alert alert-success" id="return-success">
+                        Weapon returned successfully!
+                    </div>
+                    
+                    <form id="return-weapon-form">
+                        <div class="form-group">
+                            <label class="form-label" for="return-request-id">Request ID</label>
+                            <input type="text" class="form-control" id="return-request-id" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="return-weapon-id">Weapon ID</label>
+                            <input type="text" class="form-control" id="return-weapon-id" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="return-condition">Weapon Condition</label>
+                            <select class="form-control" id="return-condition" required>
+                                <option value="">Select Condition</option>
+                                <option value="excellent">Excellent</option>
+                                <option value="good">Good</option>
+                                <option value="fair">Fair</option>
+                                <option value="poor">Poor</option>
+                                <option value="damaged">Damaged</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="return-notes">Notes</label>
+                            <textarea class="form-control" id="return-notes" rows="3"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Process Return</button>
+                    </form>
+                </div>
+                
+                <!-- Weapon Issued Section -->
+                <div id="weapon-issued" class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Weapons Currently Issued</h2>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Weapon ID</th>
+                                    <th>Weapon Type</th>
+                                    <th>Issued To</th>
+                                    <th>Issue Date</th>
+                                    <th>Due Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="issued-weapons-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Receipt Section -->
+                <div id="receipt" class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Receipt Management</h2>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="receipt-search">Search Receipt by ID</label>
+                        <input type="text" class="form-control" id="receipt-search" placeholder="Enter Receipt ID">
+                    </div>
+                    
+                    <button class="btn btn-primary" id="search-receipt">Search</button>
+                    
+                    <div id="receipt-details" style="margin-top: 2rem; display: none;">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-icon">🧾</div>
+                                <h2 class="card-title">Receipt #<span id="receipt-id">WMS-001</span></h2>
+                            </div>
+                            <div class="card-content">
+                                <p><strong>Date:</strong> <span id="receipt-date">2023-10-15</span></p>
+                                <p><strong>Issued To:</strong> <span id="receipt-person">John Smith</span></p>
+                                <p><strong>Weapon:</strong> <span id="receipt-weapon">Glock 17 (Pistol)</span></p>
+                                <p><strong>Weapon ID:</strong> <span id="receipt-weapon-id">WPN-001</span></p>
+                                <p><strong>Purpose:</strong> <span id="receipt-purpose">Field Operation</span></p>
+                                <p><strong>Duration:</strong> <span id="receipt-duration">7 days</span></p>
+                                <p><strong>Issued By:</strong> <span id="receipt-issuer">Admin User</span></p>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-primary" id="print-receipt">Print Receipt</button>
+                                <button class="btn btn-secondary" id="email-receipt">Email Receipt</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Reports Section -->
+                <div id="reports" class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Reports</h2>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="report-type">Report Type</label>
+                        <select class="form-control" id="report-type">
+                            <option value="inventory">Weapon Inventory</option>
+                            <option value="issued">Weapons Issued</option>
+                            <option value="returns">Weapon Returns</option>
+                            <option value="maintenance">Maintenance Schedule</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="report-period">Time Period</label>
+                        <select class="form-control" id="report-period">
+                            <option value="last-week">Last Week</option>
+                            <option value="last-month">Last Month</option>
+                            <option value="last-quarter">Last Quarter</option>
+                            <option value="last-year">Last Year</option>
+                            <option value="custom">Custom Range</option>
+                        </select>
+                    </div>
+                    
+                    <div id="custom-range" style="display: none;">
+                        <div class="form-group">
+                            <label class="form-label" for="start-date">Start Date</label>
+                            <input type="date" class="form-control" id="start-date">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="end-date">End Date</label>
+                            <input type="date" class="form-control" id="end-date">
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary" id="generate-report">Generate Report</button>
+                    
+                    <div id="report-results" style="margin-top: 2rem; display: none;">
+                        <div class="section-header">
+                            <h2 class="section-title">Report Results</h2>
+                        </div>
+                        
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Weapon ID</th>
+                                        <th>Type</th>
+                                        <th>Status</th>
+                                        <th>Last Issued</th>
+                                        <th>Maintenance Due</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="report-table"></tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="card-actions" style="margin-top: 1rem;">
+                            <button class="btn btn-primary" id="export-report">Export to PDF</button>
+                            <button class="btn btn-secondary" id="export-csv">Export to CSV</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Add/Update Weapon Info Section -->
+                <div id="weapon-info" class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Add/Update Weapon Information</h2>
+                    </div>
+                    
+                    <div class="alert alert-success" id="weapon-success">
+                        Weapon information saved successfully!
+                    </div>
+                    
+                    <form id="weapon-info-form">
+                        <div class="form-group">
+                            <label class="form-label" for="weapon-id">Weapon ID</label>
+                            <input type="text" class="form-control" id="weapon-id" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="weapon-type-info">Weapon Type</label>
+                            <select class="form-control" id="weapon-type-info" required>
+                                <option value="">Select Weapon Type</option>
+                                <option value="pistol">Pistol</option>
+                                <option value="rifle">Rifle</option>
+                                <option value="shotgun">Shotgun</option>
+                                <option value="smg">Submachine Gun</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="weapon-model-info">Weapon Model</label>
+                            <input type="text" class="form-control" id="weapon-model-info" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="weapon-serial">Serial Number</label>
+                            <input type="text" class="form-control" id="weapon-serial" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="weapon-caliber">Caliber</label>
+                            <input type="text" class="form-control" id="weapon-caliber" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="weapon-status">Status</label>
+                            <select class="form-control" id="weapon-status" required>
+                                <option value="available">Available</option>
+                                <option value="issued">Issued</option>
+                                <option value="maintenance">Maintenance</option>
+                                <option value="retired">Retired</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="weapon-notes">Notes</label>
+                            <textarea class="form-control" id="weapon-notes" rows="3"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Save Weapon Information</button>
+                        <button type="button" class="btn btn-secondary" id="clear-form">Clear Form</button>
+                    </form>
+                    
+                    <div class="section-header" style="margin-top: 2rem;">
+                        <h2 class="section-title">Weapon Inventory</h2>
                     </div>
                     
                     <div class="table-container">
@@ -844,235 +1319,105 @@
                                 <tr>
                                     <th>Weapon ID</th>
                                     <th>Type</th>
+                                    <th>Model</th>
+                                    <th>Serial</th>
                                     <th>Status</th>
-                                    <th>Last Issued</th>
-                                    <th>Maintenance Due</th>
+                                    <th>Actions</th>
                                 </tr>
                             </thead>
-                            <tbody id="report-table">
-                                <!-- Data will be populated by JavaScript -->
-                            </tbody>
+                            <tbody id="weapon-inventory-table"></tbody>
                         </table>
                     </div>
-                    
-                    <div class="card-actions" style="margin-top: 1rem;">
-                        <button class="btn btn-primary" id="export-report">Export to PDF</button>
-                        <button class="btn btn-secondary" id="export-csv">Export to CSV</button>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Add/Update Weapon Info Section -->
-            <div id="weapon-info" class="section">
-                <div class="section-header">
-                    <h2 class="section-title">Add/Update Weapon Information</h2>
                 </div>
                 
-                <div class="alert alert-success" id="weapon-success">
-                    Weapon information saved successfully!
-                </div>
-                
-                <form id="weapon-info-form">
-                    <div class="form-group">
-                        <label class="form-label" for="weapon-id">Weapon ID</label>
-                        <input type="text" class="form-control" id="weapon-id" required>
+                <!-- Administrator Section -->
+                <div id="admin" class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Administrator Panel</h2>
                     </div>
                     
-                    <div class="form-group">
-                        <label class="form-label" for="weapon-type-info">Weapon Type</label>
-                        <select class="form-control" id="weapon-type-info" required>
-                            <option value="">Select Weapon Type</option>
-                            <option value="pistol">Pistol</option>
-                            <option value="rifle">Rifle</option>
-                            <option value="shotgun">Shotgun</option>
-                            <option value="smg">Submachine Gun</option>
-                        </select>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label" for="weapon-model-info">Weapon Model</label>
-                        <input type="text" class="form-control" id="weapon-model-info" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label" for="weapon-serial">Serial Number</label>
-                        <input type="text" class="form-control" id="weapon-serial" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label" for="weapon-caliber">Caliber</label>
-                        <input type="text" class="form-control" id="weapon-caliber" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label" for="weapon-status">Status</label>
-                        <select class="form-control" id="weapon-status" required>
-                            <option value="available">Available</option>
-                            <option value="issued">Issued</option>
-                            <option value="maintenance">Maintenance</option>
-                            <option value="retired">Retired</option>
-                        </select>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label" for="weapon-notes">Notes</label>
-                        <textarea class="form-control" id="weapon-notes" rows="3"></textarea>
-                    </div>
-                    
-                    <button type="submit" class="btn btn-primary">Save Weapon Information</button>
-                    <button type="button" class="btn btn-secondary" id="clear-form">Clear Form</button>
-                </form>
-                
-                <div class="section-header" style="margin-top: 2rem;">
-                    <h2 class="section-title">Weapon Inventory</h2>
-                </div>
-                
-                <div class="table-container">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Weapon ID</th>
-                                <th>Type</th>
-                                <th>Model</th>
-                                <th>Serial</th>
-                                <th>Status</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="weapon-inventory-table">
-                            <!-- Data will be populated by JavaScript -->
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-            
-            <!-- Administrator Section -->
-            <div id="admin" class="section">
-                <div class="section-header">
-                    <h2 class="section-title">Administrator Panel</h2>
-                </div>
-                
-                <div class="dashboard-cards">
-                    <div class="card admin">
-                        <div class="card-header">
-                            <div class="card-icon">👥</div>
-                            <h2 class="card-title">User Management</h2>
+                    <div class="dashboard-cards">
+                        <div class="card admin">
+                            <div class="card-header">
+                                <div class="card-icon">👥</div>
+                                <h2 class="card-title">User Management</h2>
+                            </div>
+                            <div class="card-content">
+                                Manage system users, roles, and permissions.
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-primary" id="manage-users">Manage Users</button>
+                            </div>
                         </div>
+                        
+                        <div class="card admin">
+                            <div class="card-header">
+                                <div class="card-icon">⚙️</div>
+                                <h2 class="card-title">System Settings</h2>
+                            </div>
+                            <div class="card-content">
+                                Configure system parameters and preferences.
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-primary" id="system-settings">Settings</button>
+                            </div>
+                        </div>
+                        
+                        <div class="card admin">
+                            <div class="card-header">
+                                <div class="card-icon">📈</div>
+                                <h2 class="card-title">System Analytics</h2>
+                            </div>
+                            <div class="card-content">
+                                View system usage statistics and performance metrics.
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-primary" id="view-analytics">View Analytics</button>
+                            </div>
+                        </div>
+                        
+                        <div class="card admin">
+                            <div class="card-header">
+                                <div class="card-icon">🔒</div>
+                                <h2 class="card-title">Security & Logs</h2>
+                            </div>
+                            <div class="card-content">
+                                Monitor security events and access logs.
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-primary" id="security-logs">View Logs</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="section-header" style="margin-top: 2rem;">
+                        <h2 class="section-title">System Information</h2>
+                    </div>
+                    
+                    <div class="card">
                         <div class="card-content">
-                            Manage system users, roles, and permissions.
-                        </div>
-                        <div class="card-actions">
-                            <button class="btn btn-primary" id="manage-users">Manage Users</button>
-                        </div>
-                    </div>
-                    
-                    <div class="card admin">
-                        <div class="card-header">
-                            <div class="card-icon">⚙️</div>
-                            <h2 class="card-title">System Settings</h2>
-                        </div>
-                        <div class="card-content">
-                            Configure system parameters and preferences.
-                        </div>
-                        <div class="card-actions">
-                            <button class="btn btn-primary" id="system-settings">Settings</button>
-                        </div>
-                    </div>
-                    
-                    <div class="card admin">
-                        <div class="card-header">
-                            <div class="card-icon">📈</div>
-                            <h2 class="card-title">System Analytics</h2>
-                        </div>
-                        <div class="card-content">
-                            View system usage statistics and performance metrics.
-                        </div>
-                        <div class="card-actions">
-                            <button class="btn btn-primary" id="view-analytics">View Analytics</button>
-                        </div>
-                    </div>
-                    
-                    <div class="card admin">
-                        <div class="card-header">
-                            <div class="card-icon">🔒</div>
-                            <h2 class="card-title">Security & Logs</h2>
-                        </div>
-                        <div class="card-content">
-                            Monitor security events and access logs.
-                        </div>
-                        <div class="card-actions">
-                            <button class="btn btn-primary" id="security-logs">View Logs</button>
+                            <p><strong>System Version:</strong> WMS v2.1.4</p>
+                            <p><strong>Last Backup:</strong> 2023-10-14 23:45</p>
+                            <p><strong>Database Status:</strong> <span class="status-badge status-approved">Connected</span></p>
+                            <p><strong>Active Users:</strong> 12</p>
+                            <p><strong>Weapons in System:</strong> 247</p>
+                            <p><strong>Pending Requests:</strong> 5</p>
                         </div>
                     </div>
                 </div>
-                
-                <div class="section-header" style="margin-top: 2rem;">
-                    <h2 class="section-title">System Information</h2>
-                </div>
-                
-                <div class="card">
-                    <div class="card-content">
-                        <p><strong>System Version:</strong> WMS v2.1.4</p>
-                        <p><strong>Last Backup:</strong> 2023-10-14 23:45</p>
-                        <p><strong>Database Status:</strong> <span class="status-badge status-approved">Connected</span></p>
-                        <p><strong>Active Users:</strong> 12</p>
-                        <p><strong>Weapons in System:</strong> 247</p>
-                        <p><strong>Pending Requests:</strong> 5</p>
-                    </div>
-                </div>
-            </div>
-        </main>
+            </main>
+        </div>
+        
+        <footer>
+            <p>Weapon Management System &copy; 2023 | Secure • Efficient • Reliable</p>
+        </footer>
     </div>
-    
-    <footer>
-        <p>Weapon Management System &copy; 2025 | Secure • Efficient • Reliable</p>
-    </footer>
 
     <script>
-        // Navigation functionality
-        document.querySelectorAll('.nav-item a').forEach(link => {
-            link.addEventListener('click', function(e) {
-                e.preventDefault();
-                
-                // Update active nav item
-                document.querySelectorAll('.nav-item').forEach(item => {
-                    item.classList.remove('active');
-                });
-                this.parentElement.classList.add('active');
-                
-                // Show corresponding section
-                const sectionId = this.getAttribute('data-section');
-                document.querySelectorAll('.section').forEach(section => {
-                    section.classList.remove('active');
-                });
-                document.getElementById(sectionId).classList.add('active');
-            });
-        });
+        let selectedRole = 'user';
+        let currentUser = null;
         
-        // Dashboard card navigation
-        document.querySelectorAll('.card-actions .btn-primary').forEach(button => {
-            if (button.hasAttribute('data-section')) {
-                button.addEventListener('click', function() {
-                    const sectionId = this.getAttribute('data-section');
-                    
-                    // Update active nav item
-                    document.querySelectorAll('.nav-item').forEach(item => {
-                        item.classList.remove('active');
-                        if (item.querySelector('a').getAttribute('data-section') === sectionId) {
-                            item.classList.add('active');
-                        }
-                    });
-                    
-                    // Show corresponding section
-                    document.querySelectorAll('.section').forEach(section => {
-                        section.classList.remove('active');
-                    });
-                    document.getElementById(sectionId).classList.add('active');
-                });
-            }
-        });
-        
-        // Sample data for demonstration
+        // Sample data
         const sampleData = {
             pendingRequests: [
                 { id: 'REQ-001', requestor: 'John Doe', weaponType: 'Pistol', date: '2023-10-15', status: 'Pending' },
@@ -1093,7 +1438,137 @@
             ]
         };
         
-        // Populate tables with sample data
+        // Login Page - Role selection
+        document.querySelectorAll('.role-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.role-option').forEach(opt => {
+                    opt.classList.remove('active');
+                });
+                this.classList.add('active');
+                selectedRole = this.getAttribute('data-role');
+            });
+        });
+        
+        // Password toggle
+        document.getElementById('toggle-password').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.textContent = type === 'password' ? '👁️' : '🙈';
+        });
+        
+        // Login form submission
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorAlert = document.getElementById('error-alert');
+            const successAlert = document.getElementById('success-alert');
+            
+            errorAlert.style.display = 'none';
+            successAlert.style.display = 'none';
+            
+            const validCredentials = {
+                user: { username: 'user', password: 'user123', name: 'John User' },
+                admin: { username: 'admin', password: 'admin123', name: 'Jagdale Gana' }
+            };
+            
+            if (username === validCredentials[selectedRole].username && 
+                password === validCredentials[selectedRole].password) {
+                
+                currentUser = {
+                    role: selectedRole,
+                    name: validCredentials[selectedRole].name,
+                    username: username
+                };
+                
+                successAlert.style.display = 'block';
+                
+                setTimeout(() => {
+                    document.getElementById('login-page').style.display = 'none';
+                    document.getElementById('dashboard-page').classList.add('active');
+                    
+                    // Update user info in dashboard
+                    document.getElementById('user-name').textContent = currentUser.name + ' (' + (currentUser.role === 'admin' ? 'Admin' : 'User') + ')';
+                    document.getElementById('user-avatar').textContent = currentUser.name.charAt(0);
+                    
+                    // Show/hide admin sections based on role
+                    if (currentUser.role === 'user') {
+                        document.getElementById('nav-admin').style.display = 'none';
+                        document.getElementById('nav-weapon-info').style.display = 'none';
+                        document.getElementById('card-admin').style.display = 'none';
+                        document.getElementById('card-weapon-info').style.display = 'none';
+                    }
+                    
+                    populateTables();
+                }, 1500);
+                
+            } else {
+                errorAlert.style.display = 'block';
+                
+                setTimeout(() => {
+                    alert(`Demo Login Credentials:\n\nUser Login:\nUsername: user\nPassword: user123\n\nAdmin Login:\nUsername: admin\nPassword: admin123`);
+                }, 500);
+            }
+        });
+        
+        // Forgot password link
+        document.querySelector('.forgot-password').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('Password recovery functionality would be implemented here.\n\nFor demo purposes, use:\n\nUser: user / user123\nAdmin: admin / admin123');
+        });
+        
+        // Logout
+        document.getElementById('logout-btn').addEventListener('click', function() {
+            if (confirm('Are you sure you want to logout?')) {
+                document.getElementById('dashboard-page').classList.remove('active');
+                document.getElementById('login-page').style.display = 'flex';
+                document.getElementById('login-form').reset();
+                currentUser = null;
+            }
+        });
+        
+        // Navigation functionality
+        document.querySelectorAll('.nav-item a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                document.querySelectorAll('.nav-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                this.parentElement.classList.add('active');
+                
+                const sectionId = this.getAttribute('data-section');
+                document.querySelectorAll('.section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.getElementById(sectionId).classList.add('active');
+            });
+        });
+        
+        // Dashboard card navigation
+        document.querySelectorAll('.card-actions .btn-primary').forEach(button => {
+            if (button.hasAttribute('data-section')) {
+                button.addEventListener('click', function() {
+                    const sectionId = this.getAttribute('data-section');
+                    
+                    document.querySelectorAll('.nav-item').forEach(item => {
+                        item.classList.remove('active');
+                        if (item.querySelector('a').getAttribute('data-section') === sectionId) {
+                            item.classList.add('active');
+                        }
+                    });
+                    
+                    document.querySelectorAll('.section').forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    document.getElementById(sectionId).classList.add('active');
+                });
+            }
+        });
+        
+        // Populate tables
         function populateTables() {
             // Pending Requests Table
             const pendingRequestsTable = document.getElementById('pending-requests-table');
@@ -1141,133 +1616,355 @@
             weaponInventoryTable.innerHTML = '';
             
             sampleData.weaponInventory.forEach(weapon => {
-                let statusClass = 'status-pending';
-                if (weapon.status === 'Available') statusClass = 'status-approved';
-                if (weapon.status === 'Issued') statusClass = 'status-returned';
-                if (weapon.status === 'Maintenance') statusClass = 'status-denied';
-                
                 const row = document.createElement('tr');
+                const statusText = weapon.status.charAt(0).toUpperCase() + weapon.status.slice(1);
+                let statusClass = 'status-approved';
+                if (weapon.status === 'issued') statusClass = 'status-pending';
+                else if (weapon.status === 'maintenance') statusClass = 'status-warning';
+                else if (weapon.status === 'retired') statusClass = 'status-denied';
+                
                 row.innerHTML = `
                     <td>${weapon.id}</td>
                     <td>${weapon.type}</td>
                     <td>${weapon.model}</td>
                     <td>${weapon.serial}</td>
-                    <td><span class="status-badge ${statusClass}">${weapon.status}</span></td>
+                    <td><span class="status-badge ${statusClass}">${statusText}</span></td>
                     <td>
-                        <button class="btn btn-secondary btn-sm">Edit</button>
+                        <button class="btn btn-primary btn-sm">Edit</button>
+                        <button class="btn btn-danger btn-sm">Delete</button>
                     </td>
                 `;
                 weaponInventoryTable.appendChild(row);
             });
+            
+            // Add event listeners to buttons in tables
+            document.querySelectorAll('.btn-success.btn-sm').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    alert('Request approved!');
+                    this.parentElement.parentElement.remove();
+                });
+            });
+            
+            document.querySelectorAll('.btn-danger.btn-sm').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (confirm('Are you sure you want to deny this request?')) {
+                        this.parentElement.parentElement.remove();
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.btn-primary.btn-sm').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const row = this.parentElement.parentElement;
+                    const weaponId = row.cells[0].textContent;
+                    const weaponType = row.cells[1].textContent;
+                    const model = row.cells[2].textContent;
+                    const serial = row.cells[3].textContent;
+                    
+                    document.getElementById('weapon-id').value = weaponId;
+                    document.getElementById('weapon-type-info').value = weaponType.toLowerCase().replace(' ', '');
+                    document.getElementById('weapon-model-info').value = model;
+                    document.getElementById('weapon-serial').value = serial;
+                    document.getElementById('weapon-status').value = 'available';
+                    
+                    // Navigate to weapon info section
+                    document.querySelectorAll('.nav-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    document.getElementById('nav-weapon-info').classList.add('active');
+                    document.querySelectorAll('.section').forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    document.getElementById('weapon-info').classList.add('active');
+                });
+            });
+            
+            document.querySelectorAll('.btn-danger.btn-sm').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (confirm('Are you sure you want to delete this weapon?')) {
+                        this.parentElement.parentElement.remove();
+                    }
+                });
+            });
         }
         
-        // Form submission handlers
+        // Weapon Request Form Submission
         document.getElementById('weapon-request-form').addEventListener('submit', function(e) {
             e.preventDefault();
+            
+            const requestorName = document.getElementById('requestor-name').value;
+            const requestorId = document.getElementById('requestor-id').value;
+            const weaponType = document.getElementById('weapon-type').value;
+            const weaponModel = document.getElementById('weapon-model').value;
+            const purpose = document.getElementById('purpose').value;
+            const duration = document.getElementById('duration').value;
+            
+            // Generate new request ID
+            const requestId = 'REQ-' + Math.floor(1000 + Math.random() * 9000);
+            const today = new Date().toISOString().split('T')[0];
+            
+            // Add to pending requests
+            sampleData.pendingRequests.push({
+                id: requestId,
+                requestor: requestorName,
+                weaponType: weaponType.charAt(0).toUpperCase() + weaponType.slice(1),
+                date: today,
+                status: 'Pending'
+            });
+            
+            // Show success message
             document.getElementById('request-success').style.display = 'block';
             setTimeout(() => {
                 document.getElementById('request-success').style.display = 'none';
             }, 3000);
+            
+            // Reset form
             this.reset();
+            
+            // Update pending requests table
+            populateTables();
         });
         
+        // Return Weapon Form Submission
         document.getElementById('return-weapon-form').addEventListener('submit', function(e) {
             e.preventDefault();
-            document.getElementById('return-success').style.display = 'block';
-            setTimeout(() => {
-                document.getElementById('return-success').style.display = 'none';
-            }, 3000);
-            this.reset();
+            
+            const requestId = document.getElementById('return-request-id').value;
+            const weaponId = document.getElementById('return-weapon-id').value;
+            const condition = document.getElementById('return-condition').value;
+            const notes = document.getElementById('return-notes').value;
+            
+            // Find the request in pending requests
+            const requestIndex = sampleData.pendingRequests.findIndex(req => req.id === requestId);
+            
+            if (requestIndex !== -1) {
+                // Update status to "Returned"
+                sampleData.pendingRequests[requestIndex].status = 'Returned';
+                
+                // Update weapon status in inventory
+                const weaponIndex = sampleData.weaponInventory.findIndex(w => w.id === weaponId);
+                if (weaponIndex !== -1) {
+                    sampleData.weaponInventory[weaponIndex].status = 'available';
+                }
+                
+                // Show success message
+                document.getElementById('return-success').style.display = 'block';
+                setTimeout(() => {
+                    document.getElementById('return-success').style.display = 'none';
+                }, 3000);
+                
+                // Reset form
+                this.reset();
+                
+                // Update tables
+                populateTables();
+            } else {
+                alert('Request ID not found!');
+            }
         });
         
+        // Receipt Search
+        document.getElementById('search-receipt').addEventListener('click', function() {
+            const searchId = document.getElementById('receipt-search').value;
+            const receiptDetails = document.getElementById('receipt-details');
+            
+            if (searchId) {
+                // Simulate finding a receipt
+                const receipt = {
+                    id: 'WMS-' + searchId,
+                    date: '2023-10-15',
+                    person: 'John Smith',
+                    weapon: 'Glock 17 (Pistol)',
+                    weaponId: 'WPN-001',
+                    purpose: 'Field Operation',
+                    duration: '7 days',
+                    issuer: 'Admin User'
+                };
+                
+                document.getElementById('receipt-id').textContent = receipt.id;
+                document.getElementById('receipt-date').textContent = receipt.date;
+                document.getElementById('receipt-person').textContent = receipt.person;
+                document.getElementById('receipt-weapon').textContent = receipt.weapon;
+                document.getElementById('receipt-weapon-id').textContent = receipt.weaponId;
+                document.getElementById('receipt-purpose').textContent = receipt.purpose;
+                document.getElementById('receipt-duration').textContent = receipt.duration;
+                document.getElementById('receipt-issuer').textContent = receipt.issuer;
+                
+                receiptDetails.style.display = 'block';
+            } else {
+                receiptDetails.style.display = 'none';
+                alert('Please enter a receipt ID');
+            }
+        });
+        
+        // Print Receipt
+        document.getElementById('print-receipt').addEventListener('click', function() {
+            window.print();
+        });
+        
+        // Email Receipt
+        document.getElementById('email-receipt').addEventListener('click', function() {
+            alert('Email functionality would be implemented here. Receipt would be sent to the requestor.');
+        });
+        
+        // Generate Report
+        document.getElementById('generate-report').addEventListener('click', function() {
+            const reportType = document.getElementById('report-type').value;
+            const reportPeriod = document.getElementById('report-period').value;
+            const reportResults = document.getElementById('report-results');
+            const reportTable = document.getElementById('report-table');
+            
+            reportTable.innerHTML = '';
+            
+            let data = [];
+            
+            if (reportType === 'inventory') {
+                data = sampleData.weaponInventory;
+            } else if (reportType === 'issued') {
+                data = sampleData.issuedWeapons;
+            } else if (reportType === 'returns') {
+                data = sampleData.pendingRequests.filter(req => req.status === 'Returned');
+            } else if (reportType === 'maintenance') {
+                data = sampleData.weaponInventory.filter(w => w.status === 'maintenance');
+            }
+            
+            data.forEach(item => {
+                const row = document.createElement('tr');
+                
+                if (reportType === 'inventory') {
+                    row.innerHTML = `
+                        <td>${item.id}</td>
+                        <td>${item.type}</td>
+                        <td>${item.status.charAt(0).toUpperCase() + item.status.slice(1)}</td>
+                        <td>-</td>
+                        <td>-</td>
+                    `;
+                } else if (reportType === 'issued') {
+                    row.innerHTML = `
+                        <td>${item.id}</td>
+                        <td>${item.type}</td>
+                        <td>Issued</td>
+                        <td>${item.issueDate}</td>
+                        <td>${item.dueDate}</td>
+                    `;
+                } else if (reportType === 'returns') {
+                    row.innerHTML = `
+                        <td>${item.id}</td>
+                        <td>${item.weaponType}</td>
+                        <td>Returned</td>
+                        <td>${item.date}</td>
+                        <td>-</td>
+                    `;
+                } else if (reportType === 'maintenance') {
+                    row.innerHTML = `
+                        <td>${item.id}</td>
+                        <td>${item.type}</td>
+                        <td>Maintenance</td>
+                        <td>-</td>
+                        <td>2023-10-30</td>
+                    `;
+                }
+                
+                reportTable.appendChild(row);
+            });
+            
+            reportResults.style.display = 'block';
+        });
+        
+        // Export Report
+        document.getElementById('export-report').addEventListener('click', function() {
+            alert('PDF export functionality would be implemented here.');
+        });
+        
+        document.getElementById('export-csv').addEventListener('click', function() {
+            alert('CSV export functionality would be implemented here.');
+        });
+        
+        // Weapon Info Form Submission
         document.getElementById('weapon-info-form').addEventListener('submit', function(e) {
             e.preventDefault();
+            
+            const weaponId = document.getElementById('weapon-id').value;
+            const weaponType = document.getElementById('weapon-type-info').value;
+            const weaponModel = document.getElementById('weapon-model-info').value;
+            const weaponSerial = document.getElementById('weapon-serial').value;
+            const weaponCaliber = document.getElementById('weapon-caliber').value;
+            const weaponStatus = document.getElementById('weapon-status').value;
+            const weaponNotes = document.getElementById('weapon-notes').value;
+            
+            // Check if weapon already exists
+            const existingIndex = sampleData.weaponInventory.findIndex(w => w.id === weaponId);
+            
+            if (existingIndex !== -1) {
+                // Update existing weapon
+                sampleData.weaponInventory[existingIndex] = {
+                    id: weaponId,
+                    type: weaponType.charAt(0).toUpperCase() + weaponType.slice(1),
+                    model: weaponModel,
+                    serial: weaponSerial,
+                    status: weaponStatus
+                };
+            } else {
+                // Add new weapon
+                sampleData.weaponInventory.push({
+                    id: weaponId,
+                    type: weaponType.charAt(0).toUpperCase() + weaponType.slice(1),
+                    model: weaponModel,
+                    serial: weaponSerial,
+                    status: weaponStatus
+                });
+            }
+            
+            // Show success message
             document.getElementById('weapon-success').style.display = 'block';
             setTimeout(() => {
                 document.getElementById('weapon-success').style.display = 'none';
             }, 3000);
+            
+            // Reset form
+            this.reset();
+            
+            // Update weapon inventory table
+            populateTables();
         });
         
+        // Clear Form Button
         document.getElementById('clear-form').addEventListener('click', function() {
             document.getElementById('weapon-info-form').reset();
         });
         
-        // Receipt search functionality
-        document.getElementById('search-receipt').addEventListener('click', function() {
-            document.getElementById('receipt-details').style.display = 'block';
-        });
-        
-        // Report generation functionality
-        document.getElementById('generate-report').addEventListener('click', function() {
-            document.getElementById('report-results').style.display = 'block';
-            
-            // Populate report table with sample data
-            const reportTable = document.getElementById('report-table');
-            reportTable.innerHTML = '';
-            
-            sampleData.weaponInventory.forEach(weapon => {
-                const row = document.createElement('tr');
-                row.innerHTML = `
-                    <td>${weapon.id}</td>
-                    <td>${weapon.type}</td>
-                    <td>${weapon.status}</td>
-                    <td>2023-10-10</td>
-                    <td>2023-11-15</td>
-                `;
-                reportTable.appendChild(row);
-            });
-        });
-        
-        // Show custom date range when selected
+        // Custom date range toggle
         document.getElementById('report-period').addEventListener('change', function() {
+            const customRange = document.getElementById('custom-range');
             if (this.value === 'custom') {
-                document.getElementById('custom-range').style.display = 'block';
+                customRange.style.display = 'block';
             } else {
-                document.getElementById('custom-range').style.display = 'none';
+                customRange.style.display = 'none';
             }
         });
         
         // Admin panel buttons
         document.getElementById('manage-users').addEventListener('click', function() {
-            alert('User management functionality would open here in a real application.');
+            alert('User management functionality would be implemented here.');
         });
         
         document.getElementById('system-settings').addEventListener('click', function() {
-            alert('System settings panel would open here in a real application.');
+            alert('System settings functionality would be implemented here.');
         });
         
         document.getElementById('view-analytics').addEventListener('click', function() {
-            alert('Analytics dashboard would open here in a real application.');
+            alert('System analytics functionality would be implemented here.');
         });
         
         document.getElementById('security-logs').addEventListener('click', function() {
-            alert('Security logs would open here in a real application.');
-        });
-        
-        // Print receipt functionality
-        document.getElementById('print-receipt').addEventListener('click', function() {
-            alert('Printing receipt...');
-        });
-        
-        // Email receipt functionality
-        document.getElementById('email-receipt').addEventListener('click', function() {
-            alert('Emailing receipt...');
-        });
-        
-        // Export report functionality
-        document.getElementById('export-report').addEventListener('click', function() {
-            alert('Exporting report to PDF...');
-        });
-        
-        document.getElementById('export-csv').addEventListener('click', function() {
-            alert('Exporting report to CSV...');
+            alert('Security logs functionality would be implemented here.');
         });
         
         // Initialize the application
         document.addEventListener('DOMContentLoaded', function() {
-            populateTables();
+            // Set default values for demo purposes
+            document.getElementById('username').focus();
         });
     </script>
 </body>
-
 </html>
